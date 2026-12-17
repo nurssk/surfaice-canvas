@@ -7,10 +7,6 @@ export const ballArt = it => art(`ball-${BALLS[it.c] ? it.c : "sky"}${it.snow ? 
 export const GROUNDS = { sky: "Голубой", paper: "Белый" }, PAPER = "#fcfcfc";
 export const ground = items => { const b = items.get("bg"); return b && !b.gone && GROUNDS[b.v] ? b.v : "sky"; };
 export const groundArt = (i, small) => art(`bg-sky-${i + 1}${small ? "-1x" : ""}.webp`);
-// the type for every text on the slides, one choice for the whole board, kept in the item "font"
-export const FONTS = { fredoka: ["Играючий", '"Fredoka"'], bricolage: ["Живой", '"Bricolage Grotesque"'], mona: ["Строгий", '"Mona Sans"'] };
-export const font = items => { const f = items.get("font"); return f && !f.gone && FONTS[f.v] ? f.v : "fredoka"; };
-export const family = items => `${FONTS[font(items)][1]}, system-ui, sans-serif`;
 export const THREAD_Z = 70;
 // the thread a bauble hangs on, or null: it runs up to the top edge of the slide
 export const thread = it => {

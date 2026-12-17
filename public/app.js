@@ -1,4 +1,4 @@
-import { art, BALLS, ballArt, family, font, FONTS, gaps, ground, groundArt, GROUNDS, H, list, N, PAPER, PW, slideOf, thread, THREAD_Z, W } from "./world.js";
+import { art, BALLS, ballArt, gaps, ground, groundArt, GROUNDS, H, list, N, PAPER, PW, slideOf, thread, THREAD_Z, W } from "./world.js";
 const $ = id => document.getElementById(id), el = (tag, o = {}, ...kids) => { const e = Object.assign(document.createElement(tag), o); e.append(...kids); return e; };
 const keep = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 const view = $("view"), world = $("world"), artBox = $("art"), over = $("over");
@@ -45,14 +45,10 @@ const grounds = [...Array(N).keys()].map(i => artBox.appendChild(el("img", { cla
 let shownGround = "";
 function paintGround() { const g = ground(items); if (g === shownGround) return; shownGround = g; artBox.style.background = g === "sky" ? "#cfe6f7" : PAPER; grounds.forEach((im, i) => { im.hidden = g !== "sky"; if (g === "sky" && !im.src) im.src = groundArt(i, true); }); $("ground")?.replaceChildren(...Object.entries(GROUNDS).map(([v, t]) => el("button", { textContent: t, ariaPressed: String(g === v), onclick: () => change(["bg"], () => ({ t: "bg", v })) }))); }
 paintGround();
-let shownFont = "";
-function paintFont() { const f = font(items); if (f === shownFont) return; shownFont = f; for (const [id, it] of items) if (it.t === "text" && !it.gone && nodes.has(id)) draw(id); document.fonts.load(`500 40px ${family(items)}`).then(frames);
-  $("font")?.replaceChildren(...Object.entries(FONTS).map(([v, [t]]) => el("button", { textContent: t, ariaPressed: String(f === v), onclick: () => change(["font"], () => ({ t: "font", v })) }))); }
-paintFont(); document.fonts.ready.then(frames);
 const NS = "http://www.w3.org/2000/svg", threads = document.createElementNS(NS, "svg"); threads.setAttribute("width", PW); threads.setAttribute("height", H); threads.setAttribute("class", "k"); threads.style.zIndex = THREAD_Z; artBox.append(threads);
-const type = it => `font:${it.weight} ${it.size}px/${it.lh} ${family(items)};letter-spacing:${it.ls}em;color:${it.color};text-align:${it.align || "left"};`;
+const type = it => `font:${it.weight} ${it.size}px/${it.lh} "Mona Sans",system-ui,sans-serif;letter-spacing:${it.ls}em;color:${it.color};text-align:${it.align || "left"};`;
 function draw(id) {
-  const it = items.get(id); if (it.t === "bg") return paintGround(); if (it.t === "font") return paintFont(); if (it.t === "slide") return; let n = nodes.get(id);
+  const it = items.get(id); if (it.t === "bg") return paintGround(); if (it.t === "slide") return; let n = nodes.get(id);
   if (it.gone) { n?.remove(); n?.line?.remove(); nodes.delete(id); sel.delete(id); return; }
   if (!n) { n = el(it.t === "ball" || it.t === "img" ? "img" : "div", { draggable: false }); if (n.tagName === "IMG") n.alt = ""; n.dataset.id = id; nodes.set(id, n); (it.t === "note" ? $("notes") : artBox).append(n); }
   const base = `z-index:${it.z ?? 100};opacity:${it.o ?? 1};`; let css = "";
