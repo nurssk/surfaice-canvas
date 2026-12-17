@@ -1,4 +1,4 @@
-import { art, BALLS, ballArt, gaps, H, list, N, PW, SCENERY, slideOf, thread, THREAD_Z, W } from "./world.js";
+import { art, BALLS, ballArt, gaps, ground, groundArt, GROUNDS, H, list, N, PAPER, PW, slideOf, thread, THREAD_Z, W } from "./world.js";
 const $ = id => document.getElementById(id), el = (tag, o = {}, ...kids) => { const e = Object.assign(document.createElement(tag), o); e.append(...kids); return e; };
 const keep = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 const view = $("view"), world = $("world"), artBox = $("art"), over = $("over");
@@ -41,11 +41,14 @@ const change = (ids, f) => { const was = snap(ids); for (const id of ids) put(id
 const picked = () => [...sel].filter(id => items.has(id) && !items.get(id).gone);
 
 /* ---------- drawing ---------- */
-for (let i = 0; i < N; i++) for (const [n, y, h, z] of SCENERY) artBox.append(el("img", { className: "k", alt: "", draggable: false, src: art(`s${i + 1}-${n}${n === "sky" || n === "snowfall" ? "-1x" : ""}.webp`), style: `left:${i * W}px;top:${y}px;width:${W}px;height:${h}px;z-index:${z}` }));
+const grounds = [...Array(N).keys()].map(i => artBox.appendChild(el("img", { className: "k", alt: "", draggable: false, style: `left:${i * W}px;top:0;width:${W}px;height:${H}px;z-index:0` })));
+let shownGround = "";
+function paintGround() { const g = ground(items); if (g === shownGround) return; shownGround = g; artBox.style.background = g === "sky" ? "#cfe6f7" : PAPER; grounds.forEach((im, i) => { im.hidden = g !== "sky"; if (g === "sky" && !im.src) im.src = groundArt(i, true); }); $("ground")?.replaceChildren(...Object.entries(GROUNDS).map(([v, t]) => el("button", { textContent: t, ariaPressed: String(g === v), onclick: () => change(["bg"], () => ({ t: "bg", v })) }))); }
+paintGround();
 const NS = "http://www.w3.org/2000/svg", threads = document.createElementNS(NS, "svg"); threads.setAttribute("width", PW); threads.setAttribute("height", H); threads.setAttribute("class", "k"); threads.style.zIndex = THREAD_Z; artBox.append(threads);
 const type = it => `font:${it.weight} ${it.size}px/${it.lh} "Mona Sans",system-ui,sans-serif;letter-spacing:${it.ls}em;color:${it.color};text-align:${it.align || "left"};`;
 function draw(id) {
-  const it = items.get(id); if (it.t === "slide") return; let n = nodes.get(id);
+  const it = items.get(id); if (it.t === "bg") return paintGround(); if (it.t === "slide") return; let n = nodes.get(id);
   if (it.gone) { n?.remove(); n?.line?.remove(); nodes.delete(id); sel.delete(id); return; }
   if (!n) { n = el(it.t === "ball" || it.t === "img" ? "img" : "div", { draggable: false }); if (n.tagName === "IMG") n.alt = ""; n.dataset.id = id; nodes.set(id, n); (it.t === "note" ? $("notes") : artBox).append(n); }
   const base = `z-index:${it.z ?? 100};opacity:${it.o ?? 1};`; let css = "";
@@ -127,8 +130,8 @@ function stopEdit() { if (!editing) return; const { id, t, was } = editing; edit
 const middle = () => [(view.clientWidth / 2 - cam.x) / cam.k, (view.clientHeight / 2 - cam.y) / cam.k].map(Math.round);
 function add(it) { stopEdit(); const id = `${it.t}-${crypto.randomUUID().slice(0, 8)}`, was = snap([id]); put(id, it); commit(was); sel.clear(); sel.add(id); panels(); frames(); return id; }
 function copy() { const ids = picked(), made = ids.map(id => { const { rev, by, ...it } = items.get(id), n = `${it.t}-${crypto.randomUUID().slice(0, 8)}`; return [n, { ...it, lock: false, x: it.x + 40, y: it.y + 40 }]; }); if (!made.length) return; const was = snap(made.map(m => m[0])); made.forEach(m => put(...m)); commit(was); sel.clear(); made.forEach(m => sel.add(m[0])); panels(); frames(); }
-$("addText").onclick = () => { const [x, y] = middle(); edit(add({ t: "text", x: Math.min(PW - 400, Math.max(0, x - 150)), y: Math.min(H - 100, Math.max(0, y)), text: "Text", size: 44, lh: 1.28, ls: -.012, weight: 500, color: x < W * 3 ? "#ffffff" : "#050505", z: 100 })); };
-$("addBall").onclick = () => { const [x, y] = middle(); add({ t: "ball", x: Math.min(PW, Math.max(0, x)), y: Math.min(H - 150, Math.max(200, y)), r: 90, c: "rose", snow: false, thread: true, a: 0, z: 90 }); };
+$("addText").onclick = () => { const [x, y] = middle(); edit(add({ t: "text", x: Math.min(PW - 400, Math.max(0, x - 150)), y: Math.min(H - 100, Math.max(0, y)), text: "Text", size: 44, lh: 1.28, ls: -.012, weight: 500, color: "#050505", z: 100 })); };
+$("addBall").onclick = () => { const [x, y] = middle(); add({ t: "ball", x: Math.min(PW, Math.max(0, x)), y: Math.min(H - 150, Math.max(200, y)), r: 90, c: "rose", snow: true, thread: true, a: 0, z: 90 }); };
 $("addNote").onclick = () => { const x = middle()[0]; let y = H + 90; // below the notes already there
   for (const b of list(items).filter(i => i.t === "note").map(i => box(i.id)).sort((p, q) => p[1] - q[1])) if (b[0] < x + 420 && b[0] + b[2] > x && b[1] < y + 120 && b[1] + b[3] > y) y = Math.round(b[1] + b[3] + 24);
   edit(add({ t: "note", x, y, w: 420, text: "Заметка", color: "", z: 1000 })); };
@@ -147,7 +150,7 @@ function panels() {
     el("div", { className: "two" }, field("Выравнивание", el("select", { onchange: e => set({ align: e.target.value }) }, ...[["left", "Слева"], ["center", "По центру"], ["right", "Справа"]].map(([v, t]) => el("option", { value: v, textContent: t, selected: (a.align || "left") === v })))), field("Цвет", el("input", { type: "color", value: a.color, onchange: e => set({ color: e.target.value }) }))),
     el("div", { className: "row" }, el("button", { textContent: "Белый", onclick: () => set({ color: "#ffffff" }) }), el("button", { textContent: "Чёрный", onclick: () => set({ color: "#050505" }) })));
   if (one("ball")) kids.push(el("div", { className: "row" }, ...Object.entries(BALLS).map(([c, name]) => { const b = el("button", { className: "dot", title: name, ariaLabel: name, ariaPressed: String(a.c === c), onclick: () => set({ c }) }); b.style.backgroundImage = `url(${art(`ball-${c}.webp`)})`; return b; })),
-    el("div", { className: "two" }, field("Радиус", number(a.r, r => set({ r }), 10, 600)), field("Наклон", number(a.a || 0, v => set({ a: v }), -180, 180))), tick("Снег на шаре", a.snow, snow => set({ snow })), tick("Нить до гирлянды", a.thread, t => set({ thread: t })));
+    el("div", { className: "two" }, field("Радиус", number(a.r, r => set({ r }), 10, 600)), field("Наклон", number(a.a || 0, v => set({ a: v }), -180, 180))), tick("Снег на шаре", a.snow, snow => set({ snow })), tick("Нить сверху", a.thread, t => set({ thread: t })));
   if (one("note")) kids.push(el("div", { className: "row" }, ...[["", "Обычная"], ["warn", "Ждёт"], ["fail", "Не хватает"]].map(([c, t]) => el("button", { textContent: t, onclick: () => set({ color: c }) }))));
   if (!one("note")) kids.push(field("Прозрачность", el("input", { type: "range", min: .1, max: 1, step: .05, value: a.o ?? 1, onchange: e => set({ o: +e.target.value }) })));
   const tops = list(items).filter(i => i.t !== "note" && i.t !== "slide" && i.z > THREAD_Z).map(i => i.z);
