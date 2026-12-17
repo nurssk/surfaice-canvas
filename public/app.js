@@ -18,9 +18,13 @@ async function sync() {
     if (r.status === 401) { back(ops); sending = null; return hello(true); } if (!r.ok) throw Error(r.status);
     const a = await r.json(); sending = null; rev = a.rev; people = a.people; const first = !nodes.size;
     for (const [id, it] of Object.entries(a.items)) { items.set(id, { ...it, ...waiting.get(id) }); draw(id); }
-    say(waiting.size ? "Сохраняю…" : "Сохранено"); crowd(); if (first) open(); panels(Object.keys(a.items)); soon(waiting.size ? 60 : document.hidden ? 8000 : 1300);
+    say(waiting.size ? "Сохраняю…" : "Сохранено"); crowd(); if (first) open(); panels(Object.keys(a.items)); if (Object.keys(a.items).length || people.length) busy = Date.now(); next();
   } catch { back(ops); sending = null; say("Нет связи. Правки сохранятся, когда она вернётся.", true); soon(3000); }
 }
+// how soon to ask again: often while people work, rarely when alone, not at all in a hidden or forgotten tab, so the free database can sleep
+let busy = Date.now(), touched = Date.now(), asleep = false;
+function next() { if (waiting.size) return soon(60); asleep = document.hidden || Date.now() - touched > 600_000; if (asleep) { if (!document.hidden) say("Пауза, шевельните мышкой"); return; } soon(Date.now() - busy < 30_000 ? 1300 : 3000); }
+for (const e of ["pointermove", "pointerdown", "keydown", "wheel", "focus"]) addEventListener(e, () => { touched = Date.now(); if (asleep && !document.hidden) { asleep = false; soon(0); } }, { passive: true, capture: true });
 const back = ops => { for (const [id, set] of ops) waiting.set(id, { ...set, ...waiting.get(id) }); };
 const say = (t, bad) => { if ($("state").textContent !== t) $("state").textContent = t; $("state").classList.toggle("bad", !!bad); };
 addEventListener("pagehide", () => waiting.size && sync()); addEventListener("visibilitychange", () => !document.hidden && soon(0)); addEventListener("online", () => soon(0));

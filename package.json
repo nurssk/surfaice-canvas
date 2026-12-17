@@ -6,12 +6,13 @@
     "dev": "bun dev.ts",
     "test": "bun test"
   },
-  "dependencies": {
-    "@vercel/blob": "2.8.2"
-  },
   "devDependencies": {
+    "@electric-sql/pglite": "0.5.12",
     "@types/node": "22",
     "playwright": "1.56.0",
     "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "1.2.0"
   }
 }

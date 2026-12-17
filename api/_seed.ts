@@ -1,5 +1,5 @@
 // The first state of an empty board: the layout, with placeholders where customer stories go. World units are slide pixels; slide n starts at x = (n - 1) * 1080.
-// Real words and figures live only in the board itself (.data/ or the Blob store), never in this repository.
+// Real words and figures live only in the board itself (.data/ or the database), never in this repository.
 type Item = Record<string, unknown> & { t: string };
 const items: Record<string, Item> = {};
 const at = (slide: number, x: number) => (slide - 1) * 1080 + x;
