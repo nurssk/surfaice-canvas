@@ -24,22 +24,22 @@ for (const id of ["b-cover", "b-2", "b-40", "b-new1", "b-new2", "b-new3", "b-6",
 // 1 cover: a big aurora sphere breaking out of the top right, the title low and large
 sphere("aura1", 1, "polar", 940, 900, 350);
 text("cover", 1, 88, 760, serif(156), INK);
-// 2 the tax packet: the old time small, the new one huge
-text("tax", 2, 88, 230, serif(72), INK);
-text("n40", 2, 88, 470, serif(120), GREY); text("n40s", 2, 92, 600, sans(38), GREY);
-text("n25", 2, 80, 740, serif(320), ICE); text("n25s", 2, 92, 1070, sans(38), ICE);
-// 3 the lease team: a teal sphere rising from the bottom right
-text("l25", 3, 88, 230, serif(96), GREY); text("l100", 3, 88, 600, serif(96), INK);
-// 4 numbers, big
-text("y0", 4, 88, 230, serif(96), INK);
-[["y1", "y1s", 370], ["y2", "y2s", 630], ["y3", "y3s", 890]].forEach(([n, l, y]) => { text(n as string, 4, 84, y as number, serif(210), ICE); text(l as string, 4, 92, (y as number) + 206, sans(38), GREY); });
-// 5 new this year
-text("new0", 5, 88, 230, serif(96), INK);
-text("new1", 5, 88, 420, sans(44, 500), INK); text("new1s", 5, 88, 536, sans(38), GREY);
-text("new2", 5, 88, 700, sans(44, 500), INK); text("new2s", 5, 88, 758, sans(38), GREY);
-text("new3", 5, 88, 920, sans(44, 500), GREY);
-// 6 what went wrong: a grey sphere sinking out of the bottom
-text("wrong", 6, 88, 230, serif(130), INK); text("wrongs", 6, 88, 520, sans(44), GREY);
+// 4 the tax packet: the old time small, the new one huge (order: good, bad, good)
+text("tax", 4, 88, 230, serif(72), INK);
+text("n40", 4, 88, 470, serif(120), GREY); text("n40s", 4, 92, 600, sans(38), GREY);
+text("n25", 4, 80, 740, serif(320), ICE); text("n25s", 4, 92, 1070, sans(38), ICE);
+// 5 the lease team
+text("l25", 5, 88, 230, serif(96), GREY); text("l100", 5, 88, 600, serif(96), INK);
+// 2 numbers, big
+text("y0", 2, 88, 230, serif(96), INK);
+[["y1", "y1s", 370], ["y2", "y2s", 630], ["y3", "y3s", 890]].forEach(([n, l, y]) => { text(n as string, 2, 84, y as number, serif(210), ICE); text(l as string, 2, 92, (y as number) + 206, sans(38), GREY); });
+// 6 new this year
+text("new0", 6, 88, 230, serif(96), INK);
+text("new1", 6, 88, 420, sans(44, 500), INK); text("new1s", 6, 88, 536, sans(38), GREY);
+text("new2", 6, 88, 700, sans(44, 500), INK); text("new2s", 6, 88, 758, sans(38), GREY);
+text("new3", 6, 88, 920, sans(44, 500), GREY);
+// 3 what went wrong, early, so the carousel ends on good news
+text("wrong", 3, 88, 230, serif(130), INK); text("wrongs", 3, 88, 520, sans(44), GREY);
 // 7 thank you, on ink, under the northern lights
 put("ink7", { t: "img", src: "aura-polar-ink.webp", x: X(7, 0), y: 0, w: 1080, h: 1350, z: 2, o: 1 });
 text("bye", 7, 88, 900, serif(150), WHITE);
