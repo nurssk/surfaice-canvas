@@ -3,9 +3,9 @@
 type Item = Record<string, unknown> & { t: string };
 const items: Record<string, Item> = {};
 const at = (slide: number, x: number) => (slide - 1) * 1080 + x;
-const INK = "#050505", SOFT_I = "#33414f", TODO = "#4a5a6b";
-const big = { size: 116, lh: 1.02, ls: -0.04 }, mid = { size: 78, lh: 1.06, ls: -0.032 }, fig = { size: 138, lh: 1, ls: -0.05 }, body = { size: 44, lh: 1.28, ls: -0.012 };
-const text = (id: string, s: number, x: number, y: number, style: object, color: string, t: string) => (items[id] = { t: "text", x: at(s, x), y, text: t, weight: 500, color, z: 100, ...style });
+const INK = "#000000", SOFT_I = "#5e5e5e", TODO = "#4a5a6b";
+const big = { size: 116, lh: 1.04, ls: -0.03, weight: 300 }, mid = { size: 78, lh: 1.08, ls: -0.025, weight: 300 }, fig = { size: 138, lh: 1, ls: -0.04, weight: 300 }, body = { size: 44, lh: 1.28, ls: -0.01, weight: 400 };
+const text = (id: string, s: number, x: number, y: number, style: object, color: string, t: string) => (items[id] = { t: "text", x: at(s, x), y, text: t, weight: 400, color, z: 100, ...style });
 const ball = (id: string, x: number, y: number, r: number, c: string, o: object = {}) => (items[id] = { t: "ball", x, y, r, c, snow: false, thread: true, a: 0, z: 90, ...o });
 const img = (id: string, src: string, s: number, x: number, y: number, w: number, h: number, z = 80) => (items[id] = { t: "img", src, x: at(s, x), y, w, h, z });
 const note = (id: string, s: number, color: string, t: string) => (items[id] = { t: "note", x: at(s, 0), y: 1440, w: 520, text: t, color, z: 1000 });

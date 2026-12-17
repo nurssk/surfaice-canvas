@@ -1,9 +1,9 @@
 // Slides to files, in the browser: each one is painted at 2160 × 2700 from the same numbers the editor shows.
-import { art, ballArt, ground, groundArt, H, list, PAPER, thread, THREAD_Z, W } from "./world.js";
+import { art, ballArt, ground, groundArt, H, list, PAPER, snow, SNOW_Z, thread, THREAD_Z, W } from "./world.js";
 const cache = {}, load = src => cache[src] ??= (async () => { const im = new Image(); im.src = src; await im.decode(); return im; })();
 async function paint(items, i) {
   const c = document.createElement("canvas"); c.width = W * 2; c.height = H * 2; const x = c.getContext("2d"), X0 = i * W; x.scale(2, 2); x.translate(-X0, 0); x.imageSmoothingQuality = "high";
-  const near = list(items).filter(it => ["text", "ball", "img"].includes(it.t)), jobs = [[0, async () => { if (ground(items) === "sky") x.drawImage(await load(groundArt(i)), X0, 0, W, H); else { x.fillStyle = PAPER; x.fillRect(X0, 0, W, H); } }]];
+  const near = list(items).filter(it => ["text", "ball", "img"].includes(it.t)), jobs = [[0, async () => { if (ground(items) === "sky") x.drawImage(await load(groundArt(i)), X0, 0, W, H); else { x.fillStyle = PAPER; x.fillRect(X0, 0, W, H); } }], [SNOW_Z, async () => { x.save(); x.translate(X0, 0); snow(x, i, ground(items)); x.restore(); }]];
   for (const it of near) {
     const t = thread(it); if (t) jobs.push([THREAD_Z, async () => { x.strokeStyle = t.color; x.lineWidth = t.w; x.beginPath(); x.moveTo(t.x, t.y1); x.lineTo(t.x, t.y2); x.stroke(); }]);
     jobs.push([it.z ?? 100, async () => {
