@@ -3,8 +3,8 @@ export const W = 1080, H = 1350, N = 7, PW = W * N;
 export const BALLS = { rose: "Красный", lease: "Коралл", sunrise: "Оранжевый", amber: "Янтарь", estimating: "Бирюза", sky: "Голубой", development: "Сирень", dusk: "Фиолетовый", ink: "Графит" };
 export const art = n => `/art/${n}`;
 export const ballArt = it => art(`ball-${BALLS[it.c] ? it.c : "sky"}${it.snow ? "-snow" : ""}.webp`);
-// the ground under every slide: warm paper with grain, as in Surfaice's own posts, or the Sulu Sky silk. One choice for the whole board, kept in the item "bg".
-export const GROUNDS = { paper: "Бумага", sky: "Голубой" }, PAPER = "#f4f2ed";
+// the ground under every slide: warm paper with grain, as in Surfaice's own posts, a soft aurora wash flowing across all slides, or the Sulu Sky silk. One choice for the whole board, kept in the item "bg".
+export const GROUNDS = { glow: "Сияние", paper: "Бумага", sky: "Голубой" }, PAPER = "#f4f2ed";
 // the type of one text: Mona Sans for words, Instrument Serif for headlines as in the posts, Geist Mono for the //SURF(AI)CE: mark
 export const FONTS = { sans: ["Mona Sans", '"Mona Sans"'], serif: ["Instrument Serif", '"Instrument Serif"'], mono: ["Geist Mono", '"Geist Mono"'] };
 export const family = it => `${(FONTS[it.font] ?? FONTS.sans)[1]}, system-ui, sans-serif`;
@@ -20,7 +20,7 @@ export function snow(x, i, g) {
   }
 }
 export const SNOW_Z = 5;
-export const groundArt = (i, small, g = "sky") => art(g === "paper" ? `bg-paper${small ? "-1x" : ""}.webp` : `bg-sky-${i + 1}${small ? "-1x" : ""}.webp`);
+export const groundArt = (i, small, g = "sky") => art(g === "paper" ? `bg-paper${small ? "-1x" : ""}.webp` : g === "glow" ? `bg-glow-${i + 1}${small ? "-1x" : ""}.webp` : `bg-sky-${i + 1}${small ? "-1x" : ""}.webp`);
 export const THREAD_Z = 70;
 // the thread a bauble hangs on, or null: it runs up to the top edge of the slide
 export const thread = it => {

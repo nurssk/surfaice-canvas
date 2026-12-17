@@ -44,5 +44,5 @@ text("wrong", 3, 88, 230, serif(130), INK); text("wrongs", 3, 88, 520, sans(44),
 put("ink7", { t: "img", src: "aura-polar-ink.webp", x: X(7, 0), y: 0, w: 1080, h: 1350, z: 2, o: 1 });
 text("bye", 7, 88, 900, serif(150), WHITE);
 text("url", 7, 88, 1230, { font: "mono", weight: 400, size: 30, lh: 1.3, ls: 0 }, MIST);
-put("bg", { t: "bg", v: "paper" });
+put("bg", { t: "bg", v: "glow" });
 const r = await call(ops); console.log(ops.length, "changes, rev", r.rev);
