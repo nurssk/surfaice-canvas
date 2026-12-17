@@ -9,6 +9,8 @@
 <style>
 /* Sulu: ink on paper, hairlines, pills for what you press, colour only for status. */
 @font-face { font-family: "Mona Sans"; src: url(/art/mona-sans.woff2) format("woff2"); font-weight: 200 900; }
+@font-face { font-family: "Fredoka"; src: url(/art/fredoka.woff2) format("woff2"); font-weight: 300 700; }
+@font-face { font-family: "Bricolage Grotesque"; src: url(/art/bricolage.woff2) format("woff2"); font-weight: 200 800; }
 :root { --page: #e9e9e7; --paper: #fff; --shell: #f1f1f0; --ink: #050505; --text-1: rgb(5 5 5 / .86); --text-2: rgb(5 5 5 / .62); --line: rgb(5 5 5 / .1); --line-2: rgb(5 5 5 / .18); --hover: rgb(5 5 5 / .06); --ok: #1a7640; --warn: #8a5a00; --warn-tint: #fbf0d9; --fail: #b23c29; --fail-tint: #fbe9e5; --pick: #1668dc; }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
@@ -31,7 +33,7 @@ h2 { font-size: 13px; font-weight: 600; color: var(--ink); margin: 0 0 8px 6px; 
 label.f { display: grid; gap: 5px; font-size: 13px; color: var(--text-2); } label.f input:not([type=range]), label.f select { width: 100%; height: 32px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--paper); padding: 0 8px; color: var(--text-1); }
 label.f input[type=range] { width: 100%; accent-color: var(--ink); } label.c { display: flex; gap: 8px; align-items: center; } label.c input { width: 16px; height: 16px; accent-color: var(--ink); }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .row { display: flex; flex-wrap: wrap; gap: 6px; } .row button { border: 1px solid var(--line-2); padding: 5px 11px; font-size: 13px; }
-#ground button[aria-pressed=true] { background: var(--ink); color: #fff; border-color: var(--ink); } .dot { width: 30px; height: 30px; padding: 0 !important; background-size: cover; background-position: center; } .dot[aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: 2px; }
+#ground button[aria-pressed=true], #font button[aria-pressed=true] { background: var(--ink); color: #fff; border-color: var(--ink); } .dot { width: 30px; height: 30px; padding: 0 !important; background-size: cover; background-position: center; } .dot[aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: 2px; }
 #view { position: relative; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; outline: none; } #view.pan { cursor: grabbing; }
 #world { position: absolute; left: 0; top: 0; transform-origin: 0 0; } #art { position: absolute; left: 0; top: 0; width: 7560px; height: 1350px; overflow: hidden; background: #cfe6f7; }
 #art > img, #art > svg { position: absolute; left: 0; top: 0; } #art .k { pointer-events: none; } [data-id] { position: absolute; left: 0; top: 0; transform-origin: 0 0; } [data-id]:not(.lock) { cursor: move; } .lock { pointer-events: none; }
@@ -55,7 +57,7 @@ dialog { border: 1px solid var(--line); border-radius: 14px; padding: 24px; marg
   <button id="link" title="Скопировать ссылку на холст">Ссылка</button><button id="export" class="main" aria-haspopup="true">Экспорт</button>
 </header>
 <div class="menu" id="menu"><button data-kind="pdf">PDF для LinkedIn</button><button data-kind="png">PNG каждого слайда</button></div>
-<aside class="l"><h2>Слайды</h2><div id="slides"></div><p class="hint">Галочка: слайд попадёт в экспорт.</p><h2>Фон</h2><div class="row" id="ground"></div></aside>
+<aside class="l"><h2>Слайды</h2><div id="slides"></div><p class="hint">Галочка: слайд попадёт в экспорт.</p><h2>Фон</h2><div class="row" id="ground"></div><h2>Шрифт</h2><div class="row" id="font"></div></aside>
 <main id="view" tabindex="0" aria-label="Холст"><div id="world"><div id="art"></div><div id="notes"></div></div><div id="over"></div></main>
 <aside class="r" id="props"></aside>
 <dialog id="hello"><form method="dialog"><h2 id="helloT">Как вас зовут?</h2><p id="helloP">Имя увидят те, кто сейчас работает на холсте.</p><label class="f" id="nameF">Имя<input id="name" maxlength="40" autocomplete="given-name"></label><label class="f" id="keyF" hidden>Ключ из ссылки<input id="key" autocomplete="off"></label><div class="row"><button class="main">Открыть холст</button></div></form></dialog>
