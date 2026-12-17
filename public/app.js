@@ -1,4 +1,4 @@
-import { art, BALLS, ballArt, family, FONTS, gaps, ground, groundArt, GROUNDS, H, list, N, PAPER, PW, slideOf, snow, SNOW_Z, thread, THREAD_Z, W } from "./world.js";
+import { art, BALLS, ballArt, cut, family, FONTS, gaps, ground, groundArt, GROUNDS, H, list, N, PAPER, PW, slideOf, snow, SNOW_Z, thread, THREAD_Z, W } from "./world.js";
 const $ = id => document.getElementById(id), el = (tag, o = {}, ...kids) => { const e = Object.assign(document.createElement(tag), o); e.append(...kids); return e; };
 const keep = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 const view = $("view"), world = $("world"), artBox = $("art"), over = $("over");
@@ -55,7 +55,7 @@ function draw(id) {
   const base = `z-index:${it.z ?? 100};opacity:${it.o ?? 1};`; let css = "";
   if (it.t === "text") { css = `transform:translate(${it.x}px,${it.y}px);${type(it)}`; if (n.textContent !== it.text) n.textContent = it.text; }
   if (it.t === "note") { css = `transform:translate(${it.x}px,${it.y}px);width:${it.w}px;`; if (n.textContent !== it.text) n.textContent = it.text; }
-  if (it.t === "img") { css = `left:${it.x}px;top:${it.y}px;width:${it.w}px;height:${it.h}px;`; if (n.dataset.src !== it.src) n.src = art(n.dataset.src = it.src); }
+  if (it.t === "img") { css = `left:${it.x}px;top:${it.y}px;width:${it.w}px;height:${it.h}px;clip-path:inset(${cut(it).map(v => v + "px").join(" ")});`; if (n.dataset.src !== it.src) n.src = art(n.dataset.src = it.src); }
   if (it.t === "ball") { const r = it.r, s = ballArt(it); css = `left:${it.x - r * 1.1}px;top:${it.y - r * 1.28}px;width:${r * 2.2}px;height:${r * 2.36}px;transform-origin:50% ${128 / 2.36}%;transform:rotate(${it.a || 0}deg);`; if (n.dataset.src !== s) n.src = n.dataset.src = s;
     const t = thread(it); n.line ??= threads.appendChild(document.createElementNS(NS, "line")); n.line.style.display = t ? "" : "none"; if (t) for (const [k, v] of Object.entries({ x1: t.x, x2: t.x, y1: t.y1, y2: t.y2, stroke: t.color, "stroke-width": t.w })) n.line.setAttribute(k, v); }
   n.className = `${it.t}${it.t === "note" ? " " + (it.color || "") : ""}${it.lock ? " lock" : ""}`; n.style.cssText = base + css + (editing?.id === id ? "visibility:hidden;" : ""); frames();

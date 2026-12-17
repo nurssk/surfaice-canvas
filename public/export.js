@@ -1,5 +1,5 @@
 // Slides to files, in the browser: each one is painted at 2160 × 2700 from the same numbers the editor shows.
-import { art, ballArt, family, FONTS, ground, groundArt, H, list, snow, SNOW_Z, thread, THREAD_Z, W } from "./world.js";
+import { art, ballArt, family, slideOf, FONTS, ground, groundArt, H, list, snow, SNOW_Z, thread, THREAD_Z, W } from "./world.js";
 const cache = {}, load = src => cache[src] ??= (async () => { const im = new Image(); im.src = src; await im.decode(); return im; })();
 async function paint(items, i) {
   const c = document.createElement("canvas"); c.width = W * 2; c.height = H * 2; const x = c.getContext("2d"), X0 = i * W; x.scale(2, 2); x.translate(-X0, 0); x.imageSmoothingQuality = "high";
@@ -8,7 +8,7 @@ async function paint(items, i) {
     const t = thread(it); if (t) jobs.push([THREAD_Z, async () => { x.strokeStyle = t.color; x.lineWidth = t.w; x.beginPath(); x.moveTo(t.x, t.y1); x.lineTo(t.x, t.y2); x.stroke(); }]);
     jobs.push([it.z ?? 100, async () => {
       x.save(); x.globalAlpha = it.o ?? 1;
-      if (it.t === "img") x.drawImage(await load(art(it.src)), it.x, it.y, it.w, it.h);
+      if (it.t === "img") { const L = slideOf(it) * W; x.beginPath(); x.rect(L, 0, W, H); x.clip(); x.drawImage(await load(art(it.src)), it.x, it.y, it.w, it.h); }
       if (it.t === "ball") { const im = await load(ballArt(it)); x.translate(it.x, it.y); x.rotate((it.a || 0) * Math.PI / 180); x.drawImage(im, -it.r * 1.1, -it.r * 1.28, it.r * 2.2, it.r * 2.36); }
       if (it.t === "text") {
         const lines = it.text.split("\n"), lh = it.size * it.lh, ls = it.size * it.ls; x.font = `${it.font === "serif" ? 400 : it.weight} ${it.size}px ${family(it)}`; x.fillStyle = it.color; x.textBaseline = "alphabetic";

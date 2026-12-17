@@ -28,5 +28,7 @@ export const thread = it => {
   return { x: it.x, y1: 0, y2, w: Math.max(2, it.r * .012), color: "rgba(5,5,5,.28)" };
 };
 export const list = items => [...items.entries()].filter(([, it]) => !it.gone).map(([id, it]) => ({ id, ...it }));
-export const slideOf = it => Math.floor((it.t === "ball" ? it.x : it.x + 1) / W);
+// a picture stays on its own slide: the part that runs past the slide edge is cut, so a big sphere can be cropped by the frame
+export const cut = it => { const L = slideOf(it) * W; return [Math.max(0, -it.y), Math.max(0, it.x + it.w - L - W), Math.max(0, it.y + it.h - H), Math.max(0, L - it.x)]; };
+export const slideOf = it => Math.floor((it.t === "ball" ? it.x : it.t === "img" ? it.x + it.w / 2 : it.x + 1) / W);
 export const gaps = t => (String(t).match(/«[^»]*»/g) ?? []).length; // words in «guillemets» are placeholders
