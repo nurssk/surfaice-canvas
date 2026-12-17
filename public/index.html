@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Зимняя карусель, холст Surfaice</title>
+<link rel="icon" href="/art/mark-ink.png">
+<style>
+/* Sulu: ink on paper, hairlines, pills for what you press, colour only for status. */
+@font-face { font-family: "Mona Sans"; src: url(/art/mona-sans.woff2) format("woff2"); font-weight: 200 900; }
+:root { --page: #e9e9e7; --paper: #fff; --shell: #f1f1f0; --ink: #050505; --text-1: rgb(5 5 5 / .86); --text-2: rgb(5 5 5 / .62); --line: rgb(5 5 5 / .1); --line-2: rgb(5 5 5 / .18); --hover: rgb(5 5 5 / .06); --ok: #1a7640; --warn: #8a5a00; --warn-tint: #fbf0d9; --fail: #b23c29; --fail-tint: #fbe9e5; --pick: #1668dc; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { font: 400 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--text-1); background: var(--page); display: grid; grid-template: 52px minmax(0, 1fr) / 216px minmax(0, 1fr) 244px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { border: 0; background: none; border-radius: 99px; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
+button:hover { background: var(--hover); } button:disabled { opacity: .4; cursor: default; }
+button.main { background: var(--ink); color: #fff; } button.main:hover { background: #2b2b2b; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+header { grid-column: 1 / -1; display: flex; align-items: center; gap: 4px; padding: 0 12px; background: var(--paper); border-bottom: 1px solid var(--line); overflow-x: auto; }
+header h1 { font-size: 14px; font-weight: 600; color: var(--ink); margin-right: 12px; white-space: nowrap; }
+header i { flex: none; width: 1px; height: 20px; background: var(--line); margin: 0 8px; }
+#state { margin-left: auto; padding: 0 12px; color: var(--text-2); font-size: 13px; white-space: nowrap; } #state.bad { color: var(--fail); }
+#people { display: flex; gap: 4px; } #people span { font-size: 12px; line-height: 24px; padding: 0 9px; border-radius: 99px; color: #fff; white-space: nowrap; }
+aside { background: var(--paper); overflow: auto; padding: 14px 12px; } aside.l { border-right: 1px solid var(--line); } aside.r { border-left: 1px solid var(--line); display: grid; gap: 14px; align-content: start; }
+h2 { font-size: 13px; font-weight: 600; color: var(--ink); margin: 0 0 8px 6px; } aside.r h2 { margin-left: 0; margin-bottom: 0; }
+.s { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-radius: 8px; } .s:hover { background: var(--hover); } .s button { border-radius: 8px; text-align: left; padding: 7px 8px; background: none; min-width: 0; overflow: hidden; text-overflow: ellipsis; } .s.off button { color: var(--text-2); text-decoration: line-through; } .s input { margin: 0 10px; width: 16px; height: 16px; accent-color: var(--ink); } .s small { display: block; color: var(--fail); font-size: 12px; }
+.hint { color: var(--text-2); font-size: 13px; padding: 12px 6px 0; } aside.r .hint { padding: 0; }
+label.f { display: grid; gap: 5px; font-size: 13px; color: var(--text-2); } label.f input:not([type=range]), label.f select { width: 100%; height: 32px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--paper); padding: 0 8px; color: var(--text-1); }
+label.f input[type=range] { width: 100%; accent-color: var(--ink); } label.c { display: flex; gap: 8px; align-items: center; } label.c input { width: 16px; height: 16px; accent-color: var(--ink); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .row { display: flex; flex-wrap: wrap; gap: 6px; } .row button { border: 1px solid var(--line-2); padding: 5px 11px; font-size: 13px; }
+.dot { width: 30px; height: 30px; padding: 0 !important; background-size: cover; background-position: center; } .dot[aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: 2px; }
+#view { position: relative; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; outline: none; } #view.pan { cursor: grabbing; }
+#world { position: absolute; left: 0; top: 0; transform-origin: 0 0; } #art { position: absolute; left: 0; top: 0; width: 7560px; height: 1350px; overflow: hidden; background: #8accf4; }
+#art > img, #art > svg { position: absolute; left: 0; top: 0; } #art .k { pointer-events: none; } [data-id] { position: absolute; left: 0; top: 0; transform-origin: 0 0; } [data-id]:not(.lock) { cursor: move; } .lock { pointer-events: none; }
+.text { white-space: pre; } .note { border-radius: 14px; padding: 22px 24px; font: 400 28px/1.35 system-ui, sans-serif; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); color: #222; min-height: 80px; } .note.warn { background: var(--warn-tint); color: #5c3c00; } .note.fail { background: var(--fail-tint); color: #7c2416; }
+#world textarea { position: absolute; border: 0; padding: 0; margin: 0; background: none; resize: none; overflow: hidden; outline: none; user-select: text; -webkit-user-select: text; cursor: text; caret-color: var(--pick); } #world textarea.note { padding: 22px 24px; }
+#over { position: absolute; inset: 0; pointer-events: none; } #over .cut { position: absolute; width: 1px; background: rgb(255 255 255 / .75); box-shadow: 1px 0 rgb(5 5 5 / .25); } #over .name { position: absolute; font-size: 13px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#over .box { position: absolute; border: 1.5px solid var(--pick); } #over .box b { position: absolute; left: -1.5px; bottom: 100%; font: 500 12px/20px system-ui, sans-serif; color: #fff; padding: 0 7px; white-space: nowrap; } #over .h { position: absolute; width: 11px; height: 11px; margin: -6px; background: #fff; border: 1.5px solid var(--pick); pointer-events: auto; } #over .h::after { content: ""; position: absolute; inset: -8px; }
+dialog { border: 1px solid var(--line); border-radius: 14px; padding: 24px; margin: auto; width: min(380px, calc(100vw - 32px)); background: var(--paper); color: var(--text-1); } dialog::backdrop { background: rgb(5 5 5 / .24); } dialog form { display: grid; gap: 14px; } dialog h2 { margin: 0; font-size: 18px; } dialog .row { justify-content: flex-end; }
+.menu { position: fixed; top: 48px; right: 12px; z-index: 5; display: none; background: var(--paper); border-radius: 10px; box-shadow: 0 0 0 1px var(--line); padding: 5px; } .menu.on { display: grid; } .menu button { border-radius: 6px; text-align: left; padding: 8px 12px; }
+@media (max-width: 1100px) { header h1, header i { display: none; } header { gap: 0; } header button { padding: 6px 10px; } }
+@media (max-width: 860px) { body { grid-template: 52px minmax(0, 1fr) auto / minmax(0, 1fr); } aside.l { display: none; } aside.r { max-height: 38vh; border: 0; border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Зимняя карусель</h1>
+  <button id="addText">Текст</button><button id="addBall">Шар</button><button id="addNote">Заметка</button><i></i>
+  <button id="undo" title="Cmd Z">Отменить</button><button id="redo" title="Shift Cmd Z">Вернуть</button><i></i>
+  <button id="out" aria-label="Отдалить">−</button><button id="pct" title="Показать всё">100%</button><button id="in" aria-label="Приблизить">+</button>
+  <span id="state" role="status"></span><div id="people"></div>
+  <button id="link" title="Скопировать ссылку на холст">Ссылка</button><button id="export" class="main" aria-haspopup="true">Экспорт</button>
+</header>
+<div class="menu" id="menu"><button data-kind="pdf">PDF для LinkedIn</button><button data-kind="png">PNG каждого слайда</button></div>
+<aside class="l"><h2>Слайды</h2><div id="slides"></div><p class="hint">Галочка: слайд попадёт в экспорт.</p></aside>
+<main id="view" tabindex="0" aria-label="Холст"><div id="world"><div id="art"></div><div id="notes"></div></div><div id="over"></div></main>
+<aside class="r" id="props"></aside>
+<dialog id="hello"><form method="dialog"><h2 id="helloT">Как вас зовут?</h2><p id="helloP">Имя увидят те, кто сейчас работает на холсте.</p><label class="f" id="nameF">Имя<input id="name" maxlength="40" autocomplete="given-name"></label><label class="f" id="keyF" hidden>Ключ из ссылки<input id="key" autocomplete="off"></label><div class="row"><button class="main">Открыть холст</button></div></form></dialog>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
